@@ -291,7 +291,7 @@ export function createWorld(random) {
         else if (gap < -160) car.maxSpeed = (RIVALS[cars.indexOf(car) - 1].maxSpeed) * 0.95;
         else car.maxSpeed = RIVALS[cars.indexOf(car) - 1].maxSpeed;
       }
-      const out = driveCar(car, dt, control.throttle, control.steer, locked || state.phase === 'title' && false);
+      const out = driveCar(car, dt, control.throttle, control.steer, locked);
       if (racing) events |= lapCrossings(car, out.crossed, out.after);
       if (car.isPlayer) {
         state.playerSpeedKmh = Math.round(Math.abs(out.fSpeed) * KMH_PER_PXS);
@@ -309,7 +309,6 @@ export function createWorld(random) {
       for (const car of cars) {
         if (car.progress > SAMPLE_COUNT * 2) {
           car.progress -= SAMPLE_COUNT;
-          car.sample = (car.sample - 0) % SAMPLE_COUNT;
         }
       }
     }
